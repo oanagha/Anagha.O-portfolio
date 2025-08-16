@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional Portfolio Design System */
+
+@layer base {
+  :root {
+    /* Core Colors */
+    --background: 0 0% 100%;
+    --foreground: 210 11% 15%;
+    
+    /* Professional Green Palette */
+    --primary: 122 39% 49%;
+    --primary-foreground: 0 0% 100%;
+    --primary-muted: 122 25% 85%;
+    --primary-dark: 122 45% 35%;
+    
+    /* Neutral Grays */
+    --secondary: 210 17% 94%;
+    --secondary-foreground: 210 11% 15%;
+    --muted: 210 17% 96%;
+    --muted-foreground: 210 11% 46%;
+    
+    /* UI Elements */
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 15%;
+    --border: 210 17% 90%;
+    --input: 210 17% 96%;
+    --ring: 122 39% 49%;
+    --radius: 0.75rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-dark)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(var(--primary) / 0.08);
+    --shadow-md: 0 8px 25px hsl(var(--primary) / 0.12);
+    --shadow-lg: 0 20px 40px hsl(var(--primary) / 0.15);
+    
+    /* Animation Easings */
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    scroll-behavior: smooth;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Hero Button Variants */
+  .btn-hero {
+    @apply inline-flex items-center px-8 py-4 bg-primary text-primary-foreground font-medium rounded-xl 
+           transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center px-6 py-3 border-2 border-primary text-primary font-medium rounded-xl
+           transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-105;
+  }
+
+  /* Section Styles */
+  .section-padding {
+    @apply py-20 px-6 lg:px-8;
+  }
+  
+  .container-max {
+    @apply max-w-6xl mx-auto;
+  }
+
+  /* Skill Badge */
+  .skill-badge {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-primary-muted text-primary-dark rounded-full 
+           font-medium text-sm transition-all duration-300 hover:scale-105 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  /* Project Card */
+  .project-card {
+    @apply bg-card rounded-2xl overflow-hidden transition-all duration-500 hover:scale-105 hover:-translate-y-2;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .project-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Experience Card */
+  .experience-card {
+    @apply bg-card p-6 rounded-2xl border-l-4 border-primary transition-all duration-300 hover:scale-105;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Animations */
+  .fade-in-up {
+    @apply opacity-0 translate-y-8 transition-all duration-700;
+  }
+  
+  .fade-in-up.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .stagger-delay-1 {
+    transition-delay: 0.1s;
+  }
+  
+  .stagger-delay-2 {
+    transition-delay: 0.2s;
+  }
+  
+  .stagger-delay-3 {
+    transition-delay: 0.3s;
+  }
+
+  /* Professional Profile Animations */
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+  
+  .animate-bounce-subtle {
+    animation: bounce-subtle 3s ease-in-out infinite;
+  }
+  
+  @keyframes bounce-subtle {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  
+  .shadow-3xl {
+    box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
